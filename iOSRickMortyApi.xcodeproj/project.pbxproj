@@ -32,8 +32,8 @@
 		001060702F4B9B880090D909 = {
 			isa = PBXGroup;
 			children = (
-				0010607B2F4B9B880090D909 /* iOSRickMortyApi */,
 				0010607A2F4B9B880090D909 /* Products */,
+				0010607B2F4B9B880090D909 /* iOSRickMortyApi */,
 			);
 			sourceTree = "<group>";
 		};

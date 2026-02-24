@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CharacterListItem: View {
+struct CharacterItem: View {
     @State var character: Character
     
     var body: some View {
@@ -24,7 +24,7 @@ struct CharacterListItem: View {
                     .foregroundStyle(Color(.white))
                 HStack {
                     Circle()
-                        .fill(Color(.red))
+                        .fill(character.status.contains("Dead") ? Color.red : Color.green)
                         .frame(width: 8, height: 8)
                     Text("\(character.status) • \(character.species)")
                         .font(.subheadline)
@@ -35,11 +35,13 @@ struct CharacterListItem: View {
                     .padding(.top, 6)
                     .foregroundStyle(Color(.white).opacity(0.6))
                 HStack {
-                    RemoteAsyncImage(
-                        url: URL(string: character.location.url),
-                        maxWidth: 40,
-                        loadingText: ""
-                    )
+                    if !character.location.url.isEmpty {
+                        RemoteAsyncImage(
+                            url: URL(string: character.location.url),
+                            maxWidth: 40,
+                            loadingText: ""
+                        )
+                    }
                     Text("\(character.location.name)")
                         .font(.subheadline)
                         .foregroundStyle(Color(.white))
@@ -49,11 +51,13 @@ struct CharacterListItem: View {
                     .padding(.top, 6)
                     .foregroundStyle(Color(.white).opacity(0.6))
                 HStack {
-                    RemoteAsyncImage(
-                        url: URL(string: character.origin.url),
-                        maxWidth: 40,
-                        loadingText: ""
-                    )
+                    if !character.origin.url.isEmpty {
+                        RemoteAsyncImage(
+                            url: URL(string: character.origin.url),
+                            maxWidth: 40,
+                            loadingText: ""
+                        )
+                    }
                     Text("\(character.origin.name)")
                         .font(.subheadline)
                         .foregroundStyle(Color(.white))
@@ -67,7 +71,7 @@ struct CharacterListItem: View {
     }
 }
 
-#Preview("CharacterListItem") {
+#Preview("CharacterItem") {
     var character = Character(
         id: 1,
         name : "Donna Gueterman",
@@ -83,6 +87,6 @@ struct CharacterListItem: View {
         created : ""
     )
     
-    CharacterListItem(character: character)
+    CharacterItem(character: character)
 }
 

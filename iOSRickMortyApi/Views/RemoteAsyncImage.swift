@@ -1,10 +1,5 @@
 import SwiftUI
 
-/// A view that asynchronously loads and displays an image from a remote URL.
-/// 
-/// This view encapsulates the behavior of `AsyncImage`, providing loading, success,
-/// failure, and unknown state handling with a consistent UI.
-/// 
 /// - Parameters:
 ///   - url: The URL of the image to load.
 ///   - maxWidth: Optional maximum width to constrain the image frame.
@@ -14,11 +9,6 @@ public struct RemoteAsyncImage: View {
     private let maxWidth: CGFloat?
     private let loadingText: String
     
-    /// Creates a new `RemoteAsyncImage` instance.
-    /// - Parameters:
-    ///   - url: The URL of the image to load.
-    ///   - maxWidth: Optional maximum width to constrain the image frame. Defaults to `nil`.
-    ///   - loadingText: Text to display while the image is loading. Defaults to `"Image loading..."`.
     public init(url: URL?, maxWidth: CGFloat? = nil, loadingText: String = "Image loading...") {
         self.url = url
         self.maxWidth = maxWidth
@@ -34,11 +24,14 @@ public struct RemoteAsyncImage: View {
                     HStack {
                         ProgressView()
                             .progressViewStyle(CircularProgressViewStyle(tint: .black))
-                        Text(loadingText)
-                            .font(.system(size: 12))
-                            .foregroundColor(.white)
+                        if !loadingText.isEmpty {
+                            Text(loadingText)
+                                .font(.system(size: 12))
+                                .foregroundColor(.white)
+                        }
+                        
                     }
-                }
+                }.frame(maxWidth: maxWidth)
             case .success(let image):
                 image
                     .resizable()
